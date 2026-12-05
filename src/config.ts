@@ -273,6 +273,16 @@ export const TEAM: Person[] = [
   },
   { name: 'Max Eng', linkedin: 'https://www.linkedin.com/in/maxethaneng/' },
   { name: 'Jacob Chen', linkedin: 'https://www.linkedin.com/in/jjacobchen/' },
+  {
+    name: 'Asher Olgeirson',
+    linkedin: 'https://www.linkedin.com/in/asher-olgeirson/',
+    website: 'https://olgeirson.com',
+  },
+  {
+    name: 'Nick Usich',
+    linkedin: 'https://www.linkedin.com/in/nick-usich/',
+    website: 'https://nickusich.me',
+  },
 ];
 
 /* The group's faculty advisor, shown on /team under the exec board. Same
