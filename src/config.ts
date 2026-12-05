@@ -283,6 +283,7 @@ export const TEAM: Person[] = [
     linkedin: 'https://www.linkedin.com/in/nick-usich/',
     website: 'https://nickusich.me',
   },
+  { name: 'Max Jovanovich', linkedin: 'https://www.linkedin.com/in/max-jovanovich-980786350/' },
 ];
 
 /* The group's faculty advisor, shown on /team under the exec board. Same
