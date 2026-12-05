@@ -264,7 +264,6 @@ export const TEAM: Person[] = [
     website: 'https://rkathuria.com',
   },
   { name: 'Julia Rowniewski', linkedin: 'https://www.linkedin.com/in/julia-rowniewski-b54a8b240/' },
-  { name: 'Eric Shi', linkedin: 'https://www.linkedin.com/in/ericshi2/' },
   {
     name: 'Ryan Baylon',
     email: 'baylon.r@northeastern.edu',
