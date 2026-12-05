@@ -1,4 +1,7 @@
 node_modules/
+
+# Source photos for /team, kept local; the site uses the copies in public/team/
+Team_images/
 dist/
 .astro/
 .DS_Store
