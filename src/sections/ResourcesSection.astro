@@ -149,5 +149,22 @@
         not affiliated with NU AI Safety. We list them so that students can see the AI safety work
         already happening at Northeastern.
       </p>
+
+      <h2 id="deadlines-title">Beyond Northeastern</h2>
+      <p>
+        AI fellowships with deadlines coming up, from
+        <a href="https://advance.to/">advance.to</a>, an independent directory that checks each
+        deadline at its source. The list updates itself. It covers AI broadly, not only safety,
+        and we don’t run or vet these programs.
+      </p>
+      <div class="deadlines" role="region" aria-labelledby="deadlines-title">
+        {/* advance.to's own widget: it draws the list in a shadow root, so it cannot
+            clash with our styles, and it sets no cookies. data-cat and data-n choose
+            the category and how many to show; options are at advance.to/embed. */}
+        <script is:inline src="https://advance.to/embed.js" data-cat="fellowship" data-n="6" async></script>
+        <noscript>
+          <a href="https://advance.to/deadlines/">See AI deadlines closing soon on advance.to</a>
+        </noscript>
+      </div>
     </div>
   </section>
