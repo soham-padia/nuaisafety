@@ -271,7 +271,6 @@ export const TEAM: Person[] = [
     website: 'https://ryanbaylon.com',
   },
   { name: 'Max Eng', linkedin: 'https://www.linkedin.com/in/maxethaneng/' },
-  { name: 'Jacob Chen', linkedin: 'https://www.linkedin.com/in/jjacobchen/' },
   {
     name: 'Asher Olgeirson',
     linkedin: 'https://www.linkedin.com/in/asher-olgeirson/',
