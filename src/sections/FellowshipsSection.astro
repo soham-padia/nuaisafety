@@ -8,6 +8,7 @@
  */
 import Icon from '../components/Icon.astro';
 import Signup from '../components/Signup.astro';
+import { FELLOWSHIP_URL } from '../config';
 ---
 <section class="band band--river section" id="fellowships" aria-labelledby="fellowships-title">
   <div class="wrap">
@@ -50,12 +51,26 @@ import Signup from '../components/Signup.astro';
     <p class="note note--plain">
       Both tracks lead to the same place: complete either one and you become a fellow.
     </p>
+    {FELLOWSHIP_URL && (
+      <div class="actions section-actions">
+        <a class="btn" href={FELLOWSHIP_URL}>Apply to the fellowship →</a>
+      </div>
+    )}
 
     <h3 class="sub">How it works</h3>
     <ol class="flow">
       <li>
-        <h4>Sign up</h4>
-        <p>Join the mailing list and we will email you before the fellowships begin.</p>
+        {FELLOWSHIP_URL ? (
+          <>
+            <h4>Apply</h4>
+            <p>Applications are open now, for either track.</p>
+          </>
+        ) : (
+          <>
+            <h4>Sign up</h4>
+            <p>Join the mailing list and we will email you before the fellowships begin.</p>
+          </>
+        )}
       </li>
       <li>
         <h4>8 weekly sessions</h4>
