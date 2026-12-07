@@ -1,179 +1,197 @@
 ---
+/**
+ * Resources: AI safety work at Northeastern, then AI safety deadlines
+ * elsewhere. Everything is shown at once, using the page's full width.
+ */
+import { safetyDeadlines } from '../lib/advance';
+
+const deadlines = await safetyDeadlines();
+const parse = (iso: string) => {
+  const [y, m, d] = iso.split('-').map(Number);
+  return new Date(Date.UTC(y, m - 1, d));
+};
+const fmt = (iso: string, o: Intl.DateTimeFormatOptions) =>
+  parse(iso).toLocaleDateString('en-US', { ...o, timeZone: 'UTC' });
 ---
-  <section class="band section" id="resources" aria-labelledby="resources-title">
-    <div class="wrap prose">
-      <h1 id="resources-title" class="section-title dot">Resources</h1>
+<section class="band section" id="resources" aria-labelledby="resources-title">
+  <div class="wrap">
+    <h1 id="resources-title" class="section-title dot">Resources</h1>
 
-      <p>
-        Below are some of the groups and individuals working on AI safety here at Northeastern.
-      </p>
-
-      <div class="tabs" data-tabs>
-        <section class="tabs__panel" id="landscape-professors" aria-labelledby="landscape-professors-heading" data-tabs-panel>
-          <h2 class="tabs__heading" id="landscape-professors-heading" data-tabs-heading>Professors</h2>
-          <ul>
-            <li>
-              <a href="https://camd.northeastern.edu/people/chenyan-jia/">Chenyan Jia</a>, our
-              faculty advisor, is an assistant professor of journalism with a joint appointment in
-              Khoury. Jia's research sits where mass communication meets human-computer
-              interaction, including human-centered AI, aligning AI with human values, and
-              countering misinformation.
-            </li>
-            <li>
-              <a href="https://baulab.info/">David Bau</a> studies the structure and
-              interpretation of deep networks, and leads the
-              <a href="https://ndif.us/">National Deep Inference Fabric</a>. He has agreed to give
-              guest talks. His lab also hosts
-              <a href="https://talks.baulab.info/">open talks every Friday</a>.
-            </li>
-            <li>
-              <a href="https://wyshi.github.io/">Weiyan Shi</a> works on AI safety and holds two
-              Open Philanthropy grants, on emergent misalignment and on evaluating the safety of AI
-              agents.
-            </li>
-            <li>
-              <a href="https://www.khoury.northeastern.edu/home/alina/">Alina Oprea</a> works on
-              adversarial machine learning and trustworthy AI, and on security architectures for
-              language model agents.
-            </li>
-            <li>
-              <a href="https://www.khoury.northeastern.edu/people/malihe-alikhani/">Malihe Alikhani</a>
-              works on AI ethics and is a visiting fellow at the Brookings Institution.
-            </li>
-            <li>
-              <a href="https://sinafazelpour.com/">Sina Fazelpour</a>, who holds a joint
-              appointment in Khoury and philosophy, works on the ethics and governance of AI,
-              including recent papers on disagreement in AI design, evaluation and alignment.
-            </li>
-            <li>
-              <a href="https://www.christophriedl.net/">Christoph Riedl</a>, who holds a joint
-              appointment in Khoury and the D’Amore-McKim School of Business, studies collective
-              intelligence and human-AI teams. His recent work includes
-              <a href="https://arxiv.org/abs/2510.05174">emergent coordination in multi-agent
-              language models</a> and the co-authored
-              <a href="https://arxiv.org/abs/2602.20021">Agents of Chaos</a>, a study of
-              autonomous AI agents put to the test.
-            </li>
-          </ul>
-        </section>
-
-        <section class="tabs__panel" id="landscape-organizations" aria-labelledby="landscape-organizations-heading" data-tabs-panel>
-          <h2 class="tabs__heading" id="landscape-organizations-heading" data-tabs-heading>Organizations</h2>
-          <ul>
-            <li>
-              <a href="https://ndif.us/">NDIF</a> is a national research computing platform for
-              transparent, reproducible experiments on the largest open AI models. It is an
-              NSF-funded project led by Professor Bau.
-            </li>
-            <li>
-              Northeastern is one of four universities in
-              <a href="https://cssh.northeastern.edu/research/projects/center-for-responsible-ai-and-governance/">CRAIG</a>,
-              an NSF center on responsible AI and governance.
-            </li>
-            <li>
-              The <a href="https://ai.northeastern.edu/">Institute for Experiential AI</a> counts
-              responsible AI among its four research areas and runs a
-              <a href="https://ai.northeastern.edu/responsible-ai-practice">Responsible AI Practice</a>.
-            </li>
-            <li>
-              The <a href="https://cssh.northeastern.edu/ethics/">Ethics Institute</a> has AI,
-              information and data ethics as one of its main research areas.
-            </li>
-          </ul>
-        </section>
-      </div>
-
-      <script is:inline>
-        /* Progressive enhancement. The two panels are server-rendered visible, each under
-           its own heading, so with no JavaScript this section reads as two ordinary
-           labelled regions with every entry present. This upgrades them to a real tablist:
-           roles, aria-selected, aria-controls, roving tabindex, Left/Right/Home/End.
-           It runs inline, immediately after the markup it owns, so the panel that is not
-           selected is hidden before first paint rather than flashing. */
-        (function () {
-          var root = document.querySelector('[data-tabs]');
-          if (!root) return;
-          var panels = Array.prototype.slice.call(root.querySelectorAll('[data-tabs-panel]'));
-          if (panels.length < 2) return;
-
-          var list = document.createElement('div');
-          list.className = 'tabs__list';
-          list.setAttribute('role', 'tablist');
-          list.setAttribute('aria-label', 'AI safety work at Northeastern');
-
-          var tabs = panels.map(function (panel) {
-            var heading = panel.querySelector('[data-tabs-heading]');
-            var tab = document.createElement('button');
-            tab.type = 'button';
-            tab.className = 'tabs__tab';
-            tab.id = panel.id + '-tab';
-            tab.setAttribute('role', 'tab');
-            tab.setAttribute('aria-controls', panel.id);
-            tab.textContent = heading.textContent.trim();
-            list.appendChild(tab);
-
-            panel.setAttribute('role', 'tabpanel');
-            /* The tab now names the panel, so the visible heading would be read twice. */
-            panel.setAttribute('aria-labelledby', tab.id);
-            heading.hidden = true;
-            return tab;
-          });
-
-          function select(i, moveFocus) {
-            tabs.forEach(function (tab, j) {
-              var on = i === j;
-              tab.setAttribute('aria-selected', on ? 'true' : 'false');
-              tab.tabIndex = on ? 0 : -1;
-              panels[j].hidden = !on;
-            });
-            if (moveFocus) tabs[i].focus();
-          }
-
-          list.addEventListener('click', function (e) {
-            var i = tabs.indexOf(e.target.closest('[role="tab"]'));
-            if (i > -1) select(i, false);
-          });
-
-          list.addEventListener('keydown', function (e) {
-            var i = tabs.indexOf(document.activeElement);
-            if (i < 0) return;
-            var next = null;
-            if (e.key === 'ArrowRight') next = (i + 1) % tabs.length;
-            else if (e.key === 'ArrowLeft') next = (i - 1 + tabs.length) % tabs.length;
-            else if (e.key === 'Home') next = 0;
-            else if (e.key === 'End') next = tabs.length - 1;
-            if (next === null) return;
-            e.preventDefault();
-            select(next, true);
-          });
-
-          root.insertBefore(list, root.firstChild);
-          root.classList.add('tabs--js');
-          select(0, false);
-        })();
-      </script>
-
-      <p>
-        Apart from Professor Jia, our faculty advisor, these researchers and organizations are
-        not affiliated with NU AI Safety. We list them so that students can see the AI safety work
-        already happening at Northeastern.
-      </p>
-
-      <h2 id="deadlines-title">Beyond Northeastern</h2>
-      <p>
-        AI fellowships with deadlines coming up, from
-        <a href="https://advance.to/">advance.to</a>, an independent directory that checks each
-        deadline at its source. The list updates itself. It covers AI broadly, not only safety,
-        and we don’t run or vet these programs.
-      </p>
-      <div class="deadlines" role="region" aria-labelledby="deadlines-title">
-        {/* advance.to's own widget: it draws the list in a shadow root, so it cannot
-            clash with our styles, and it sets no cookies. data-cat and data-n choose
-            the category and how many to show; options are at advance.to/embed. */}
-        <script is:inline src="https://advance.to/embed.js" data-cat="fellowship" data-n="6" async></script>
-        <noscript>
-          <a href="https://advance.to/deadlines/">See AI deadlines closing soon on advance.to</a>
-        </noscript>
-      </div>
+    <h2 class="res__title">At Northeastern</h2>
+    <div class="res__group">
+      <h3>Professors</h3>
+      <ul class="entries">
+          <li class="entry">
+            <a class="entry__name" href="https://camd.northeastern.edu/people/chenyan-jia/">Chenyan Jia</a>
+            <p><strong>Our faculty advisor.</strong> An assistant professor of journalism with a joint appointment in Khoury, working on human-centered AI, aligning AI with human values, and countering misinformation.</p>
+          </li>
+          <li class="entry">
+            <a class="entry__name" href="https://baulab.info/">David Bau</a>
+            <p>Runs the Interpretable Neural Networks Lab, which studies how deep networks work on the inside, and leads the <a href="https://ndif.us/">National Deep Inference Fabric</a>. His lab hosts <a href="https://talks.baulab.info/">open talks every Friday</a>.</p>
+          </li>
+          <li class="entry">
+            <a class="entry__name" href="https://wyshi.github.io/">Weiyan Shi</a>
+            <p>Works on AI safety, including emergent misalignment and how to evaluate whether AI agents are safe.</p>
+          </li>
+          <li class="entry">
+            <a class="entry__name" href="https://www.khoury.northeastern.edu/home/alina/">Alina Oprea</a>
+            <p>Works on adversarial machine learning and trustworthy AI, and on security designs for language model agents.</p>
+          </li>
+          <li class="entry">
+            <a class="entry__name" href="https://www.khoury.northeastern.edu/people/malihe-alikhani/">Malihe Alikhani</a>
+            <p>Works on AI ethics, and is a visiting fellow at the Brookings Institution.</p>
+          </li>
+          <li class="entry">
+            <a class="entry__name" href="https://sinafazelpour.com/">Sina Fazelpour</a>
+            <p>Holds a joint appointment in Khoury and philosophy, and works on the ethics and governance of AI, including disagreement in how AI is designed, evaluated and aligned.</p>
+          </li>
+          <li class="entry">
+            <a class="entry__name" href="https://www.christophriedl.net/">Christoph Riedl</a>
+            <p>Holds a joint appointment in Khoury and the D’Amore-McKim School of Business, and studies collective intelligence, human-AI teams and how groups of AI agents coordinate.</p>
+          </li>
+      </ul>
     </div>
-  </section>
+    <div class="res__group">
+      <h3>Organizations</h3>
+      <ul class="entries">
+          <li class="entry">
+            <a class="entry__name" href="https://ndif.us/">NDIF</a>
+            <p>NSF-funded platform for research on large open models, led by David Bau.</p>
+          </li>
+          <li class="entry">
+            <a class="entry__name" href="https://cssh.northeastern.edu/research/projects/center-for-responsible-ai-and-governance/">CRAIG</a>
+            <p>NSF center on responsible AI and governance, shared by four universities.</p>
+          </li>
+          <li class="entry">
+            <a class="entry__name" href="https://ai.northeastern.edu/">Institute for Experiential AI</a>
+            <p>Includes a <a href="https://ai.northeastern.edu/responsible-ai-practice">Responsible AI Practice</a>.</p>
+          </li>
+          <li class="entry">
+            <a class="entry__name" href="https://cssh.northeastern.edu/ethics/">Ethics Institute</a>
+            <p>Research on AI and data ethics.</p>
+          </li>
+      </ul>
+    </div>
+    <p class="res__aside">
+      Apart from Professor Jia, these people and groups are not affiliated with NU AI Safety.
+    </p>
+
+    <h2 class="res__title" id="deadlines-title">Beyond Northeastern</h2>
+    <p>AI safety opportunities closing soon, from <a href="https://advance.to/">advance.to</a>.</p>
+    <div class="deadlines" role="region" aria-labelledby="deadlines-title">
+      {deadlines.length > 0 && (
+        <ol class="deadlines__list">
+          {deadlines.map((d) => (
+            <li class="deadline" data-deadline={d.deadline}>
+              {/* visual only: the closing line says the date in words */}
+              <p class="deadline__date" aria-hidden="true">
+                <span>{fmt(d.deadline, { month: 'short' })}</span>
+                <strong>{fmt(d.deadline, { day: 'numeric' })}</strong>
+              </p>
+              <div class="deadline__body">
+                <div>
+                  <a class="deadline__name" href={d.url}>{d.name}</a>
+                  {d.org && <p class="deadline__org">{d.org}</p>}
+                </div>
+                <p class="deadline__when">Closes {fmt(d.deadline, { month: 'long', day: 'numeric' })}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      )}
+      <p class="deadlines__more">
+        <a class="link-more" href="https://advance.to/topics/ai-safety/">More on advance.to</a>
+      </p>
+    </div>
+  </div>
+</section>
+
+<script>
+  /* The list is built each morning; between builds, say how many days are
+     left in the reader's own time, and drop any deadline that has passed. */
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+  for (const li of document.querySelectorAll<HTMLElement>('[data-deadline]')) {
+    const [y, m, d] = (li.dataset.deadline ?? '').split('-').map(Number);
+    const days = Math.round((new Date(y, m - 1, d).getTime() - today.getTime()) / 864e5);
+    if (days < 0) { li.remove(); continue; }
+    const when = li.querySelector('.deadline__when');
+    if (!when) continue;
+    const date = when.textContent!.replace(/^Closes /, '');
+    when.textContent = days === 0 ? 'Closes today' : days === 1 ? 'Closes tomorrow' : `Closes in ${days} days`;
+    const sr = document.createElement('span');
+    sr.className = 'sr-only';
+    sr.textContent = ` (${date})`;
+    when.append(sr);
+  }
+</script>
+
+<style>
+  .res__title { margin-block: 3.5rem 0.4rem; }
+  .section-title + .res__title { margin-block-start: 1.5rem; }
+  .res__group { margin-block-start: 1.5rem; }
+  .res__group h3 { margin: 0 0 0.75rem; color: var(--muted); font-size: 0.875rem; font-weight: 650; letter-spacing: 0.06em; text-transform: uppercase; }
+
+  /* One card per person or group: name, then one line on what they work on. */
+  .entries {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 0.75rem;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+  }
+  .entry { padding: 1.1rem 1.25rem; border: 1px solid var(--rule); border-radius: 1.25rem; }
+  .entry__name { font-weight: 650; color: var(--ink); text-decoration: none; }
+  .entry__name:hover { color: var(--accent); text-decoration: underline; }
+  .entry p { margin: 0.3rem 0 0; color: var(--muted); font-size: 0.9375rem; }
+  .res__aside { margin-block: 1.25rem 0; color: var(--muted); font-size: 0.9375rem; }
+
+  /* The deadlines, styled like the event cards on the home page. */
+  .deadlines__list {
+    list-style: none;
+    padding: 0;
+    margin: 1.25rem 0 0;
+    display: grid;
+    gap: 0.5rem;
+  }
+  .deadlines__list:empty { display: none; }
+  .deadlines__list .deadline {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 1.1rem;
+    align-items: center;
+    padding: 0.85rem 1.25rem;
+    border-radius: 1.25rem;
+    background: var(--sand);
+  }
+  /* Wide screens: the closing date moves to the right edge of the row. */
+  @media (min-width: 48rem) {
+    .deadlines__list .deadline__body {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.4rem 2rem;
+    }
+    .deadlines__list .deadline__when { margin: 0; flex-shrink: 0; }
+  }
+  .deadlines__list .deadline__date {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 0;
+    min-width: 3rem;
+    line-height: 1.1;
+    font-size: 0.75rem;
+    font-weight: 650;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .deadlines__list .deadline__date strong { font-size: 1.75rem; letter-spacing: -0.03em; color: var(--accent); }
+  .deadlines__list .deadline__name { font-weight: 650; color: var(--ink); text-decoration: none; overflow-wrap: anywhere; }
+  .deadlines__list .deadline__name:hover { color: var(--accent); text-decoration: underline; }
+  .deadlines__list .deadline__org { margin: 0.15rem 0 0; color: var(--muted); font-size: 0.9375rem; }
+  .deadlines__list .deadline__when { margin: 0.3rem 0 0; color: var(--accent); font-weight: 600; font-size: 0.9375rem; }
+  .deadlines__more { margin-block: 1rem 0; font-size: 0.9375rem; }
+</style>

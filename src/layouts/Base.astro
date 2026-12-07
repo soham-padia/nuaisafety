@@ -11,9 +11,12 @@ import { SITE, NAV, NAV_CTA, SOCIAL, EMAIL, KHOURY_CLUB_URL } from '../config';
 interface Props {
   title?: string;
   description?: string;
+  /** how quickly the smooth scroll catches up with the wheel, 0–1: higher is
+      snappier and closer to the browser's own scroll */
+  scrollLerp?: number;
 }
 
-const { title, description = SITE.description } = Astro.props;
+const { title, description = SITE.description, scrollLerp = 0.15 } = Astro.props;
 const pageTitle = title ? `${title} | ${SITE.name}` : `${SITE.name} | ${SITE.tagline}`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 // Pages of their own (Events) are marked current here; the home page's
@@ -24,7 +27,7 @@ const path = Astro.url.pathname.replace(/\.html$/, '').replace(/\/$/, '') || '/'
 const ogImage = new URL('/og.jpg', Astro.site);
 ---
 <!doctype html>
-<html lang="en">
+<html lang="en" data-scroll-lerp={scrollLerp}>
   <head>
     <meta charset="utf-8" />
     <!-- page-to-page transitions (global.css), opted into before anything else loads -->
@@ -148,9 +151,10 @@ const ogImage = new URL('/og.jpg', Astro.site);
       const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
       if (!reduce) {
-        const head = document.querySelector<HTMLElement>('.masthead');
         const lenis = new Lenis({
-          lerp: 0.15, // how quickly the page catches up with the wheel: higher is snappier
+          // how quickly the page catches up with the wheel: higher is snappier.
+          // A page can set its own (Resources is lighter, see scrollLerp).
+          lerp: Number(document.documentElement.dataset.scrollLerp) || 0.15,
           // a section's own scroll-margin-top (global.css) keeps it clear of
           // the header; an offset here as well would count the header twice
           anchors: true,
