@@ -173,8 +173,8 @@ strong { font-weight: 660; }
 
 /* Get involved: four ways in. */
 .ways { list-style: none; padding: 0; margin: 0; display: grid; gap: 1.25rem; }
-@media (min-width: 40rem) { .ways { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-/* On a phone the four ways in are a row, the next card peeking in from the
+@media (min-width: 40rem) { .ways { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+/* On a phone the three ways in are a row, the next card peeking in from the
    right. scripts/sideways.ts moves it with the page scroll; without it you
    swipe it. */
 @media (max-width: 39.99rem) {
@@ -193,9 +193,7 @@ strong { font-weight: 660; }
   .ways > li { flex: 0 0 84%; scroll-snap-align: start; }
 }
 /* Moved by the page scroll: no scrolling of its own. */
-.is-sideways > .ways,
-.is-sideways > .tracks { overflow: visible; scroll-snap-type: none; will-change: transform; }
-@media (min-width: 64rem) { .ways { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.is-sideways > .ways { overflow: visible; scroll-snap-type: none; will-change: transform; }
 .way {
   display: flex;
   flex-direction: column;
@@ -216,43 +214,6 @@ strong { font-weight: 660; }
 @media (hover: hover) { .way:hover { transform: translateY(-3px); } }
 @media (prefers-reduced-motion: reduce) { .way { transition: none; } .way:hover { transform: none; } }
 
-/* Fellowships: the two tracks, side by side. */
-.tracks { display: grid; gap: 1.25rem; }
-@media (min-width: 46rem) { .tracks { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-/* On a phone the two tracks sit side by side in a row you swipe, with the
-   second card peeking in from the right, and dots that show which is in view. */
-.tracks__dots { display: none; }
-@media (max-width: 45.99rem) {
-  .tracks {
-    display: flex;
-    gap: 0.9rem;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    overscroll-behavior-x: contain;
-    margin-inline: calc(-1 * var(--gutter));
-    padding-inline: var(--gutter);
-    scroll-padding-inline: var(--gutter);
-    scrollbar-width: none;
-  }
-  .tracks::-webkit-scrollbar { display: none; }
-  .track { flex: 0 0 84%; scroll-snap-align: start; }
-  .tracks__dots { display: flex; justify-content: center; gap: 0.5rem; margin-block-start: 1rem; }
-  .tracks__dots button {
-    width: 0.6rem;
-    height: 0.6rem;
-    padding: 0;
-    border: 0;
-    border-radius: 0.3rem;
-    background: rgb(23 24 29 / 0.2);
-    cursor: pointer;
-    transition: background-color 200ms ease, width 200ms ease;
-  }
-  .tracks__dots button[aria-current="true"] { width: 1.4rem; background: var(--accent); }
-}
-.track { background: #fff; border-radius: 1.25rem; padding: 1.75rem; }
-.track h4 { font-size: var(--step-2); margin: 0.75rem 0 0.4rem; letter-spacing: -0.02em; }
-.track__for { color: var(--ink); }
-.track__need { color: var(--accent); font-weight: 620; margin: 1rem 0 0; }
 .ticks li { position: relative; padding-inline-start: 1.3rem; margin-block-end: 0.45rem; color: var(--muted); }
 .ticks li::before { width: 0.45rem; height: 0.45rem; top: 0.6em; }
 
@@ -1326,8 +1287,8 @@ main { overflow-x: clip; }
 .path p { max-width: 40rem; }
 .path__cta { margin-block-start: auto; padding-block-start: 0.75rem; }
 
-/* The list inside each card: the fellowship track on the left, the roles on the
-   right. Hairlines between items, matching the Team list, drawn a shade darker
+/* The list inside each card: the fellowship's steps on the left, the roles on
+   the right. Hairlines between items, matching the Team list, drawn a shade darker
    than --rule so they still show on the wash. */
 .steps { list-style: none; padding: 0; margin: 0.25rem 0 1.75rem; }
 .steps li { border-block-start: 1px solid #d9dde1; padding-block: 0.9rem; }
