@@ -1,0 +1,50 @@
+---
+/**
+ * "Fellowship applications are open", in the same strip across the top of the
+ * header as the next event (components/EventBar), and with the same styles.
+ * Shown while FELLOWSHIP_BANNER is on and there is a form to link to; Base
+ * shows it only when no event is coming up. Closing it works the way the
+ * event strip's close does: for the page in front of you only.
+ */
+import { FELLOWSHIP_BANNER, FELLOWSHIP_URL } from '../config';
+
+const show = FELLOWSHIP_BANNER && FELLOWSHIP_URL;
+---
+{show && (
+  <aside class="eventbar" aria-label="Fellowship applications">
+    <div class="wrap eventbar__row">
+      <a class="eventbar__link" href={FELLOWSHIP_URL}>
+        <span class="eventbar__dot" aria-hidden="true"></span>
+        {/* the long line where it fits, the short one on the narrowest phones */}
+        <strong class="fbar__long">Fellowship applications are open</strong>
+        <strong class="fbar__short">Fellowships are open</strong>
+        <span class="eventbar__place"><span class="eventbar__sep" aria-hidden="true">·</span>Technical and policy tracks, starting January 2027</span>
+        <span class="eventbar__cta">Apply →</span>
+      </a>
+      <button class="eventbar__close" type="button" aria-label="Close the fellowship notice">
+        <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" focusable="false">
+          <path d="M2 2l10 10M12 2L2 12" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" />
+        </svg>
+      </button>
+    </div>
+  </aside>
+)}
+<style>
+  .fbar__short { display: none; }
+  @media (max-width: 419px) {
+    .fbar__long { display: none; }
+    .fbar__short { display: inline; }
+  }
+</style>
+{show && (
+  <script is:inline>
+    (function () {
+      var bar = document.currentScript.previousElementSibling;
+      bar.querySelector('.eventbar__close').addEventListener('click', function () {
+        bar.remove();
+        // the header is shorter now: the home page re-measures it on resize
+        dispatchEvent(new Event('resize'));
+      });
+    })();
+  </script>
+)}
