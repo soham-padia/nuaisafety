@@ -26,6 +26,15 @@ export const FELLOWSHIP_URL: string | null =
   'https://airtable.com/appTpg6JO93Aqr1xs/pagUYAXCfKq81aZik/form';
 
 /**
+ * FELLOWSHIP_BANNER - the strip across the top of every page saying that
+ *   fellowship applications are open, linking to FELLOWSHIP_URL. Set it to
+ *   false when applications close. There is room for one strip, so while an
+ *   event is coming up the next-event strip takes its place, and this one
+ *   comes back once the event is over.
+ */
+export const FELLOWSHIP_BANNER = true;
+
+/**
  * LINKTREE_URL - the group's Linktree, every link in one place.
  *   nuaisafety.com/linktree redirects here, the same way /slack and /fellows
  *   do, so the short link can go in bios and on flyers and stay the same if
