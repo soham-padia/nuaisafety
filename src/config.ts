@@ -89,7 +89,7 @@ export const SITE = {
    */
   description:
     'A student-led AI safety and interpretability club at Khoury College, ' +
-    'Northeastern University. Technical and policy fellowships, guest talks, and ' +
+    'Northeastern University. Fellowships, guest talks, and ' +
     'support for members’ own research. Open to every discipline, no prerequisites.',
 };
 

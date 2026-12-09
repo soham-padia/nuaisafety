@@ -166,7 +166,7 @@ const ogImage = new URL('/og.jpg', Astro.site);
         gsap.ticker.lagSmoothing(0);
 
         const items = gsap.utils.toArray<HTMLElement>(
-          '.section-title, .section-lede, .way, .track, .flow li, .areas li, .person, .faq__item, .paper'
+          '.section-title, .section-lede, .way, .flow li, .areas li, .person, .faq__item, .paper'
         ).filter((el) => el.getBoundingClientRect().top > innerHeight * 0.92);
         // nothing below the fold yet (a short page, or one opened partway down)
         if (items.length) {
