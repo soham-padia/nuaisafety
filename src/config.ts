@@ -33,6 +33,8 @@ export const FELLOWSHIP_URL: string | null =
  *   comes back once the event is over.
  */
 export const FELLOWSHIP_BANNER = true;
+/** The banner's look: 'pale', the Fellowships section's pale teal, or 'ink', near-black. */
+export const FELLOWSHIP_BANNER_LOOK: 'pale' | 'ink' = 'pale';
 
 /**
  * LINKTREE_URL - the group's Linktree, every link in one place.
