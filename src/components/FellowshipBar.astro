@@ -1,17 +1,25 @@
 ---
 /**
  * "Fellowship applications are open", in the same strip across the top of the
- * header as the next event (components/EventBar), and with the same styles.
- * Shown while FELLOWSHIP_BANNER is on and there is a form to link to; Base
- * shows it only when no event is coming up. Closing it works the way the
- * event strip's close does: for the page in front of you only.
+ * header as the next event (components/EventBar), in a look of its own
+ * (FELLOWSHIP_BANNER_LOOK) so it does not read as one more event notice. Shown while FELLOWSHIP_BANNER is on
+ * and there is a form to link to; Base shows it only when no event is coming
+ * up. Closing it works the way the event strip's close does: for the page in
+ * front of you only.
+ *
+ * The walker: one of the people from the street on the home page walks in
+ * from the right, presses Apply, does a somersault, and walks off again. It plays once a visit,
+ * on the first page only, about a second after load, and takes under five
+ * seconds, so it never needs a pause control. With reduced motion it never
+ * plays. It is decoration: hidden from screen readers, and clicks go through it.
  */
-import { FELLOWSHIP_BANNER, FELLOWSHIP_URL } from '../config';
+import { FELLOWSHIP_BANNER, FELLOWSHIP_BANNER_LOOK, FELLOWSHIP_URL } from '../config';
 
 const show = FELLOWSHIP_BANNER && FELLOWSHIP_URL;
+
 ---
 {show && (
-  <aside class="eventbar" aria-label="Fellowship applications">
+  <aside class="eventbar fbar" data-look={FELLOWSHIP_BANNER_LOOK} aria-label="Fellowship applications">
     <div class="wrap eventbar__row">
       <a class="eventbar__link" href={FELLOWSHIP_URL}>
         <span class="eventbar__dot" aria-hidden="true"></span>
@@ -27,6 +35,32 @@ const show = FELLOWSHIP_BANNER && FELLOWSHIP_URL;
         </svg>
       </button>
     </div>
+    {/* Drawn facing right, feet on y = 100, the proportions of person() in
+        street.ts. Each limb is its own group so it can swing from its joint. */}
+    <div class="fbar__stage" aria-hidden="true">
+      <svg class="fbar__walker" viewBox="0 -4 44 106" focusable="false">
+        <g class="fbar__arm fbar__arm--back">
+          <line x1="10" y1="26" x2="8" y2="56" class="w-coat-s" stroke-width="7.5" stroke-linecap="round" />
+          <line x1="10" y1="26" x2="8" y2="56" stroke="#000" stroke-opacity="0.18" stroke-width="7.5" stroke-linecap="round" />
+          <circle cx="8" cy="56" r="3.5" class="w-skin" />
+        </g>
+        <g class="fbar__leg fbar__leg--back">
+          <line x1="19" y1="54" x2="19" y2="98" class="w-dark-s" stroke-width="8.5" stroke-linecap="round" />
+          <ellipse cx="22" cy="99" rx="6" ry="2.8" class="w-dark" />
+        </g>
+        <g class="fbar__leg fbar__leg--front">
+          <line x1="21" y1="54" x2="21" y2="98" class="w-dark-s" stroke-width="8.5" stroke-linecap="round" />
+          <ellipse cx="24" cy="99" rx="6" ry="2.8" class="w-dark" />
+        </g>
+        <path d="M7 26Q7 21 13 21L27 21Q33 21 33 26L36 62L4 62Z" class="w-coat" />
+        <g class="fbar__arm fbar__arm--front">
+          <line x1="30" y1="26" x2="32" y2="56" class="w-coat-s" stroke-width="7.5" stroke-linecap="round" />
+          <circle cx="32" cy="56" r="3.5" class="w-skin" />
+        </g>
+        <circle cx="19.4" cy="7.6" r="10" class="w-hair" />
+        <circle cx="22.4" cy="10.2" r="8.4" class="w-skin" />
+      </svg>
+    </div>
   </aside>
 )}
 <style>
@@ -34,6 +68,84 @@ const show = FELLOWSHIP_BANNER && FELLOWSHIP_URL;
   @media (max-width: 419px) {
     .fbar__long { display: none; }
     .fbar__short { display: inline; }
+  }
+
+  /* Two looks, set by data-look on the strip. Both differ from the red
+     event strip, so this never reads as one more event notice.
+       pale  the Fellowships section's own pale teal, ink text, red button
+       ink   near-black, white text, red button
+     The walker's colors are the street's riso inks (scripts/street.ts):
+     a blue coat and riso-black legs on pale; on ink, where dark legs would
+     vanish, an amber coat, denim legs and brown hair. */
+  .eventbar.fbar {
+    position: relative;
+    background: var(--fbar-bg);
+    color: var(--fbar-fg);
+    --fbar-bg: var(--river-pale);
+    --fbar-fg: var(--ink);
+    --fbar-dot: var(--accent);
+    --fbar-close: rgb(23 24 29 / 0.75);
+    --w-coat: #0069a6;
+    --w-dark: #0f2a47;
+    --w-hair: #0f2a47;
+    --w-skin: #eebf90;
+    border-block-end: 1px solid #d3e3e1;
+  }
+  .eventbar.fbar[data-look="ink"] {
+    --fbar-bg: var(--ink);
+    --fbar-fg: #fff;
+    --fbar-dot: #fff;
+    --fbar-close: rgb(255 255 255 / 0.85);
+    --w-coat: #e8a33d;
+    --w-dark: #9fb3c8;
+    --w-hair: #8a5a3a;
+    border-block-end: 0;
+  }
+  .fbar .eventbar__link,
+  .fbar .eventbar__link:hover { color: var(--fbar-fg); }
+  .fbar .eventbar__dot,
+  .fbar .eventbar__dot::after { background: var(--fbar-dot); }
+  .fbar .eventbar__cta { background: var(--accent); color: #fff; transition: transform 120ms ease, background-color 120ms ease; }
+  .fbar .eventbar__link:hover .eventbar__cta { background: var(--accent-deep); color: #fff; }
+  .fbar .eventbar__close { position: relative; z-index: 2; color: var(--fbar-close); }
+  .fbar .eventbar__close:hover { color: var(--fbar-fg); }
+  .fbar :focus-visible { outline-color: var(--fbar-fg); }
+  .w-coat { fill: var(--w-coat); }
+  .w-coat-s { stroke: var(--w-coat); }
+  .w-dark { fill: var(--w-dark); }
+  .w-dark-s { stroke: var(--w-dark); }
+  .w-hair { fill: var(--w-hair); }
+  .w-skin { fill: var(--w-skin); }
+  /* pressed by the walker */
+  .fbar .eventbar__cta.is-pressed { transform: translateX(-1.5px) scale(0.94); background: var(--accent-deep); }
+
+  /* The walker's stage: the whole strip, clipped, under the close button,
+     and never in the way of a click. */
+  .fbar__stage { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 1; }
+  .fbar__walker {
+    display: none;
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    height: 30px;
+    width: auto;
+    aspect-ratio: 44 / 106;
+    overflow: visible;
+  }
+  .fbar.is-walking .fbar__walker { display: block; }
+  .fbar__leg { transform-origin: 20px 54px; }
+  .fbar__arm--back { transform-origin: 10px 26px; }
+  .fbar__arm--front { transform-origin: 30px 26px; transition: transform 220ms ease; }
+  .fbar__walker.is-stepping .fbar__leg--front { animation: fbar-swing 0.5s ease-in-out infinite alternate; }
+  .fbar__walker.is-stepping .fbar__leg--back { animation: fbar-swing 0.5s ease-in-out infinite alternate-reverse; }
+  .fbar__walker.is-stepping .fbar__arm--back { animation: fbar-swing-arm 0.5s ease-in-out infinite alternate; }
+  .fbar__walker.is-stepping .fbar__arm--front { animation: fbar-swing-arm 0.5s ease-in-out infinite alternate-reverse; }
+  /* the reach: the front arm swings up level, toward the button */
+  .fbar__walker.is-reaching .fbar__arm--front { transform: rotate(-88deg); }
+  @keyframes fbar-swing { from { transform: rotate(-24deg); } to { transform: rotate(24deg); } }
+  @keyframes fbar-swing-arm { from { transform: rotate(-20deg); } to { transform: rotate(20deg); } }
+  @media (prefers-reduced-motion: reduce) {
+    .fbar__stage { display: none; }
   }
 </style>
 {show && (
@@ -45,6 +157,101 @@ const show = FELLOWSHIP_BANNER && FELLOWSHIP_URL;
         // the header is shorter now: the home page re-measures it on resize
         dispatchEvent(new Event('resize'));
       });
+
+      // the walker: once a visit, never with reduced motion
+      if (!matchMedia('(prefers-reduced-motion: no-preference)').matches) return;
+      if (!bar.animate) return;
+      try {
+        if (sessionStorage.getItem('fbar-walked')) return;
+        sessionStorage.setItem('fbar-walked', '1');
+      } catch (e) { return; }
+
+      var fig = bar.querySelector('.fbar__walker');
+      var cta = bar.querySelector('.eventbar__cta');
+      var wait = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
+
+      function walk() {
+        if (!bar.isConnected || document.hidden) return;
+        bar.classList.add('is-walking');
+        var box = bar.getBoundingClientRect();
+        var b = cta.getBoundingClientRect();
+        var w = fig.getBoundingClientRect().width;
+        // facing left the figure is mirrored, so its middle sits 24 of 44 units in;
+        // the reaching hand ends about 12px in front of that middle
+        var mid = w * (24 / 44);
+        var stopX = b.right - box.left + 11 - mid;
+        var startX = box.width + 4;
+        var dist = startX - stopX;
+        var dur = Math.min(2000, Math.max(1000, dist / 0.14));
+        var face = ' scaleX(-1)';
+
+        fig.classList.add('is-stepping');
+        var inbound = fig.animate(
+          [
+            { transform: 'translateX(' + startX + 'px)' + face },
+            { transform: 'translateX(' + stopX + 'px)' + face },
+          ],
+          { duration: dur, easing: 'cubic-bezier(0.25, 0.1, 0.4, 1)', fill: 'forwards' }
+        );
+        inbound.finished
+          .then(function () {
+            fig.classList.remove('is-stepping');
+            fig.classList.add('is-reaching');
+            return wait(240);
+          })
+          .then(function () { cta.classList.add('is-pressed'); return wait(200); })
+          .then(function () { cta.classList.remove('is-pressed'); return wait(160); })
+          .then(function () { fig.classList.remove('is-reaching'); return wait(160); })
+          .then(function () {
+            // turn to face the way out, crouch, and somersault forward:
+            // a hop of a few pixels and one full turn, landing in a crouch
+            var x0 = stopX, x1 = stopX + 20;
+            var t = function (x, y, r, sy) {
+              return 'translateX(' + x + 'px) translateY(' + y + 'px) rotate(' + r + 'deg) scaleY(' + sy + ')';
+            };
+            return fig.animate(
+              [
+                { transform: t(x0, 0, 0, 1) },
+                { transform: t(x0, 1.5, 0, 0.86), offset: 0.18 },
+                { transform: t(x0 + 6, -7, 120, 1), offset: 0.42 },
+                { transform: t(x0 + 14, -7, 260, 1), offset: 0.66 },
+                { transform: t(x1, 1.5, 360, 0.86), offset: 0.86 },
+                { transform: t(x1, 0, 360, 1) },
+              ],
+              { duration: 760, easing: 'linear', fill: 'forwards' }
+            ).finished.then(function () { return x1; });
+          })
+          .then(function (x1) {
+            fig.classList.add('is-stepping');
+            // walk back out, fading near the end
+            var out = Math.min(1100, Math.max(700, (box.width + 4 - x1) / 0.25));
+            return fig.animate(
+              [
+                { transform: 'translateX(' + x1 + 'px)', opacity: 1 },
+                { transform: 'translateX(' + (x1 + (box.width - x1) * 0.7) + 'px)', opacity: 1, offset: 0.7 },
+                { transform: 'translateX(' + (box.width + 4) + 'px)', opacity: 0 },
+              ],
+              { duration: out, easing: 'cubic-bezier(0.5, 0, 0.75, 1)', fill: 'forwards' }
+            ).finished;
+          })
+          .then(function () {
+            bar.classList.remove('is-walking');
+            fig.remove();
+          });
+      }
+
+      // a second after the page has loaded, and only once the tab is in view
+      function soon() { setTimeout(walk, 1000); }
+      function ready() {
+        if (!document.hidden) return soon();
+        document.addEventListener('visibilitychange', function once() {
+          if (document.hidden) return;
+          document.removeEventListener('visibilitychange', once);
+          soon();
+        });
+      }
+      if (document.readyState === 'complete') ready();
+      else addEventListener('load', ready, { once: true });
     })();
   </script>
 )}
