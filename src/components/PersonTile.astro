@@ -42,6 +42,7 @@ const initials = (name: string) =>
   {/* Separate lines rather than one joined line. A column this
       narrow wraps a separator to the end of a line, where it
       reads as a typo. */}
+  {person.now && <span class="person__meta">Now: {person.now}</span>}
   {person.program && <span class="person__meta">{person.program}</span>}
   {person.level && <span class="person__meta">{person.level}</span>}
   {person.bio && <p>{person.bio}</p>}

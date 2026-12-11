@@ -1,6 +1,6 @@
 ---
 import PersonTile from '../components/PersonTile.astro';
-import { TEAM, ADVISORS, FELLOWS, BOARD_TITLE, FELLOW_TITLE } from '../config';
+import { TEAM, ADVISORS, FELLOWS, PAST_ORGANIZERS, BOARD_TITLE, FELLOW_TITLE, PAST_TITLE } from '../config';
 
 /**
  * A headshot grid built to be good before the headshots exist.
@@ -23,7 +23,7 @@ import { TEAM, ADVISORS, FELLOWS, BOARD_TITLE, FELLOW_TITLE } from '../config';
 
 /* Tiles are sized for a name and a title. A paragraph needs more room, so
    the tiles widen the moment anyone has a bio. */
-const hasBio = [...TEAM, ...ADVISORS, ...FELLOWS].some((person) => person.bio);
+const hasBio = [...TEAM, ...ADVISORS, ...FELLOWS, ...PAST_ORGANIZERS].some((person) => person.bio);
 ---
   <section class="band section" id="team" aria-labelledby="team-title">
     <div class="wrap team">
@@ -59,6 +59,20 @@ const hasBio = [...TEAM, ...ADVISORS, ...FELLOWS].some((person) => person.bio);
           </ul>
         </section>
       )}
+
+      {/* Past organizers: closed by default, so the page leads with who runs
+          the group now. A native disclosure, so it works without script and
+          a screen reader announces it as expandable. */}
+      {PAST_ORGANIZERS.length > 0 && (
+        <details class="team__group team__past">
+          <summary><h2>Past organizers</h2></summary>
+          <ul class:list={['people', 'team__grid', PAST_ORGANIZERS.length < 4 && 'team__grid--row', hasBio && 'team__grid--roomy']}>
+            {PAST_ORGANIZERS.map((person) => (
+              <PersonTile person={person} role={person.title ?? PAST_TITLE} />
+            ))}
+          </ul>
+        </details>
+      )}
     </div>
   </section>
 <style>
@@ -90,4 +104,36 @@ const hasBio = [...TEAM, ...ADVISORS, ...FELLOWS].some((person) => person.bio);
   }
 
   .team :global(.person__links) { justify-content: center; }
+
+  /* The dropdown: the heading with the FAQ's round + beside it, turning to
+     an x when open. */
+  .team__past summary {
+    list-style: none;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    border-radius: 999px;
+    padding: 0.25rem 0.5rem 0.25rem 1rem;
+  }
+  .team__past summary::-webkit-details-marker { display: none; }
+  .team__past summary h2 { margin: 0; }
+  .team__past summary::after {
+    content: "+";
+    width: 1.7rem;
+    height: 1.7rem;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--accent);
+    color: #fff;
+    font-weight: 600;
+    line-height: 1;
+    padding-block-end: 0.12em;
+    transition: rotate 260ms cubic-bezier(.2,.7,.2,1);
+  }
+  .team__past[open] summary::after { rotate: 45deg; }
+  .team__past summary:hover h2 { color: var(--accent); }
+  .team__past[open] summary { margin-block-end: 1.75rem; }
+  @media (prefers-reduced-motion: reduce) { .team__past summary::after { transition: none; } }
 </style>

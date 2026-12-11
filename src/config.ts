@@ -226,6 +226,8 @@ export const EVENTS: GroupEvent[] = [
    title    Overrides the default title, e.g. 'President'.
    website  A personal site, with https://. Shown as a globe icon, next to
             the email and LinkedIn icons.
+   now      Past organizers only: where they went next, e.g. 'PhD at MIT'.
+            Shown as "Now: ..." under the title. Leave it out until you know.
    ------------------------------------------------------------------------- */
 
 export type Person = {
@@ -238,6 +240,7 @@ export type Person = {
   email?: string;
   linkedin?: string;
   website?: string;
+  now?: string;
 };
 
 /** The file name a person's photo is saved under: "Max Eng" -> "max-eng". */
@@ -301,6 +304,18 @@ export const ADVISORS: Person[] = [
     title: 'Faculty Advisor',
     website: 'https://camd.northeastern.edu/people/chenyan-jia/',
   },
+];
+
+/** Title shown under each past organizer's name on /team. */
+export const PAST_TITLE = 'Organizer Emeritus';
+
+/* People who helped run the group and have stepped back, shown on /team in a
+   "Past organizers" dropdown under everyone else, in the order listed. Same
+   fields as the board, plus `now`: where they went next, once you know it.
+   The dropdown is hidden while this is empty. */
+export const PAST_ORGANIZERS: Person[] = [
+  { name: 'Eric Shi', linkedin: 'https://www.linkedin.com/in/ericshi2/' },
+  { name: 'Jacob Chen', linkedin: 'https://www.linkedin.com/in/jjacobchen/' },
 ];
 
 /** Title shown under each fellow's name on /team. */
