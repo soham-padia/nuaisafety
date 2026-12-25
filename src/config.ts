@@ -21,9 +21,12 @@ export const EXEC_URL: string | null =
  *   nuaisafety.com/fellows redirects here, the same way /slack does, so the
  *   short link can go on flyers and stay the same if the form changes. With
  *   no form set, it goes to the Fellowships section of the home page.
+ *   Set it to null while applications are closed: the Apply button goes,
+ *   step 1 says applications are closed, and the banner cannot show.
+ *   The January 2027 form, closed on 20 December 2026, was
+ *   https://airtable.com/appTpg6JO93Aqr1xs/pagUYAXCfKq81aZik/form
  */
-export const FELLOWSHIP_URL: string | null =
-  'https://airtable.com/appTpg6JO93Aqr1xs/pagUYAXCfKq81aZik/form';
+export const FELLOWSHIP_URL: string | null = null;
 
 /**
  * FELLOWSHIP_BANNER - the strip across the top of every page saying that
