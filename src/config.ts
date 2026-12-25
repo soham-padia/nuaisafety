@@ -32,7 +32,7 @@ export const FELLOWSHIP_URL: string | null =
  *   event is coming up the next-event strip takes its place, and this one
  *   comes back once the event is over.
  */
-export const FELLOWSHIP_BANNER = true;
+export const FELLOWSHIP_BANNER = false;
 /** The banner's look: 'pale', the Fellowships section's pale teal, or 'ink', near-black. */
 export const FELLOWSHIP_BANNER_LOOK: 'pale' | 'ink' = 'pale';
 
